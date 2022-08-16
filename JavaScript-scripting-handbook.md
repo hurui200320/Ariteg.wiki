@@ -1,21 +1,17 @@
-The JavaScript env is super simple. If you're familiar with Mozilla Rhino, then you might think the following content is excess. However, I don't familiar with that, and for this sake, I introduced the following global element.
+Read [Oracle Nashorn documents](https://docs.oracle.com/en/java/javase/14/nashorn/index.html) for more details about how you can invoke and interact Java in the JS code.
 
-## `context`
+There are no bindings for js execution environment, all essential utils can be accessed as static members.
 
-This is the all-in-one solution for simple scripting. It contains all functions the CLI uses. Like `download(id, targetFile)`, `gc()`. Refer to [CmdContext.kt](https://github.com/hurui200320/Ariteg/blob/master/ariteg-cmd/src/main/kotlin/info/skyblond/ariteg/cmd/CmdContext.kt) to see what you can invoke and what you need to invoke them.
+## Some useful classes
 
-## `logger`
+Here are some useful classes you might need when scripting.
 
-If you need to print something in the console, you can use `logger`: `logger.info('something...')`.
+The first one is [`CmdContext.kt`](https://github.com/hurui200320/Ariteg/blob/master/ariteg-cmd/src/main/kotlin/info/skyblond/ariteg/cmd/CmdContext.kt). When doing CLI executions, the storage backend, logger, and sub-command implementations are all in this class. This is a Kotlin object, and the member is `JvmStatic`, which means you can use it as a static class.
 
-## `utils`
+The second one is [`CmdUtils.kt`](https://github.com/hurui200320/Ariteg/blob/master/ariteg-cmd/src/main/kotlin/info/skyblond/ariteg/cmd/CmdUtils.kt), which offers a lot of handy functions for creating files and folders, deleting files and folders, creating new storage backends. They are `JvmStatic` too.
 
-If you need to upload or download, then you need files. Instead of calling `java.lang.something.something`, use `utils.createFile('path')` to create a File.
+The last one is [`Operations.kt`](https://github.com/hurui200320/Ariteg/blob/master/ariteg-core/src/main/kotlin/info/skyblond/ariteg/Operations.kt), this is offered by ariteg core lib rather than the cmd lib. This object holds all raw operations which `CmdContext` used to implement functions. If you want more control, feel free to use this.
 
-That's all for now. Yes, the utils only have one function.
-
-## `operations`
-
-This is the underlying implementation used by `CmdContext`. Normally you don't need this. But if you want to go deeper, you can refer to [Operations.kt](https://github.com/hurui200320/Ariteg/blob/master/ariteg-core/src/main/kotlin/info/skyblond/ariteg/Operations.kt). For `storage` and `sliceProvider`, you can find them at `context.storage` and `context.sliceProvider`.
+However, this is not the end of the story. Since you can access every class in the classpath, you can do more fancy things. I have already put some examples under [script folder](https://github.com/hurui200320/Ariteg/tree/v2022.08.16083628/ariteg-cmd/src/main/script), like filter and download, encrypt/decrypt repo. 
 
 Happy scripting :)
