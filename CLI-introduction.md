@@ -5,13 +5,13 @@ Assuming the executable bin called `ariteg`, the command format is `ariteg <comm
 ## Common options
 
 The common options is needed since all operations are going to use it, for example, the storage config.
-The storage can be configured by `-c STR` or `--connect-string STR`, where `STR` describe a storage, it works like JDBC.
+The storage can be configured by env `ARITEG_CONNECT_STR`, which describes a storage backend. It works like JDBC.
 
 For File storage, the format is `file:///path/to/ariteg-dir`, or `file://D:\path\to\ariteg-dir`. This is simple.
 
 For Minio storage, the format is `minio://access@secret:host:port/bucketName`. The access key and secret key is contained in this string.
 
-For encryption, the program will prompt you to input a password. Try to input the same password every time since the program won't valid it, until the program failed to decrypt data with the given key.If you uploaded two file with two different key, good luck when download them.
+For encryption, the config env is `ARITEG_ENCRYPTION_KEY`. Try to input the same password every time since the program won't valid it, until the program fails to decrypt data with the given key. If you uploaded two files with two different keys, good luck when downloading them.
 
 ## Operations
 
@@ -47,7 +47,7 @@ There are 8 operations you can do with the cli.
 
 ### RunJavaScript
 
-`run [path]` command will load the file and try to execute it as JavaScript. The js file might be single file selfcontained, since I don't know if rhino will automatically resolve the import. And I don't write JavaScript, I don't know how to import other js file.
+`run [path]` command will load the file and try to execute it as JavaScript. The js file might be a single file self-contained, since I don't know if nashorn will automatically resolve the import. And I don't write JavaScript, I don't know how to import other js files.
 
 ## Help
 
