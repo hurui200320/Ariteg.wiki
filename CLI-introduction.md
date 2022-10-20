@@ -15,7 +15,7 @@ For encryption, the config env is `ARITEG_ENCRYPTION_KEY`. Try to input the same
 
 ## Operations
 
-There are 8 operations you can do with the cli.
+There are operations you can do with the cli:
 
 ### ListEntry
 
@@ -48,6 +48,17 @@ There are 8 operations you can do with the cli.
 ### RunJavaScript
 
 `run [path]` command will load the file and try to execute it as JavaScript. The js file might be a single file self-contained, since I don't know if nashorn will automatically resolve the import. And I don't write JavaScript, I don't know how to import other js files.
+
+
+### Mount
+
+`mount [path]` command will mount the content as a read-only FUSE in your system, where the `path` is the mounting path. In Windows, it must be something like `K:\\`, in Linux, you know what to do.
+
+The mount command has some options:
++ `-u`, or `--uid`, set the owner uid of the mounted files.
++ `-g`, or `--gid`, set the owner gid of the mounted files.
++ `-d`, or `--dir`, set the permission for mounted directories. Note: the write permission will be masked because this is a read-only FS. Default is 755.
++ `-f`, or `--file`, set the permission for mounted files. The write permission will be masked. Default is 644
 
 ## Help
 
