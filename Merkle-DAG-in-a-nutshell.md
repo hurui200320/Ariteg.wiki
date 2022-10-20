@@ -11,6 +11,7 @@ The blobs are the actual container of the chunk data. It's content is the data i
 To index a blob, or any other nodes, we need a link. In this program, the link has following fields:
 + `hash`, the hash of the content, using SHA3-512 and blake2b-512 with multihash base58 encoding, concatenate with `,`. It's a string.
 + `type`, a enumeration, it can only be blob, list, or tree. No entry.
++ `size`, the actual size of the targeting obj.
 + `name`, this is optional, so it's a nullable string. It represent the item name in trees.
 
 With this link, we can refer blobs or even other nodes in the DAG.
